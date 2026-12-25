@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Render product images</title>
+<script type="importmap">{"imports":{"three":"../js/vendor/three.module.min.js"}}</script>
+<canvas id="c"></canvas><script src="../js/catalog.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { builders } from '../js/models.js';
+import { makeStage } from '../js/stage.js';
+const stage = makeStage(document.getElementById('c'), { preserve: true }), C = TAZ.colors;
+const yaw = { 'tassie-devil': -0.42, 'whirlpool-disc': -0.28, 'contour-panel': -0.4, 'gyroid': 0.5, 'flexi-wyrm': 0.2, 'trefoil-knot': 0.35 };
+const fit = { 'mushroom-lamp': 0.98, 'pleat-planter': 0.98, 'flexi-wyrm': 0.92, 'ripple-vase': 1.06, 'whirlpool-disc': 1.16, 'hex-organiser': 1.08 };
+const pitch = { 'flexi-wyrm': 0.75, 'hex-organiser': 0.5, 'pleat-planter': 0.42 };
+const out = () => document.getElementById('c').toDataURL('image/webp', 0.86);
+window.product = id => { const p = TAZ.products.find(p => p.id === id); stage.show(builders[id](C[p.colors[0]].hex)); stage.holder.rotation.y = yaw[id] || 0; stage.draw(1000, 1000, { fit: fit[id] || 1.2, pitch: pitch[id] }); return out(); };
+window.hero = () => {
+  const g = new THREE.Group(), put = (id, col, x, z, s, r = 0) => { const o = builders[id](C[col].hex); o.position.set(x, 0, z); o.scale.setScalar(s); o.rotation.y = r; g.add(o); };
+  put('twister-vase', 'red', 0.1, -0.5, 1.3); put('mushroom-lamp', 'sun', 2.05, -0.9, 1.05); put('tassie-devil', 'ink', -1.35, 0.75, 0.78, 0.25);
+  put('gyroid', 'sky', 1.35, 0.95, 0.62, 0.4); put('ripple-vase', 'bone', -1.75, -1.1, 1.05);
+  stage.show(g); stage.holder.rotation.y = 0; stage.draw(1700, 1280, { fit: 0.84, pitch: 0.2 }); return out();
+};
+window.step = n => {
+  const o = builders['tassie-devil'](n === 2 ? C.ink.hex : '#cfc6bd', n === 0 ? 34 : 116);
+  if (n < 2) o.traverse(m => { if (m.isMesh) m.material = n ? new THREE.MeshStandardMaterial({ color: '#c9c0b8', roughness: 0.9 }) : new THREE.MeshBasicMaterial({ color: '#2a1508', wireframe: true }); });
+  stage.show(o); if (!n) o.traverse(m => { m.castShadow = false; });
+  stage.holder.rotation.y = -0.42; stage.draw(800, 800, { fit: 1.2 }); return out();
+};
+window.ready = true;
+</script>

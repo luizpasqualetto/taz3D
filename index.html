@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taz3D shop</title>
+<meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Bright pink, red and cocoa brown with chunky rounded lettering.">
+<meta name="description" content="3D printed vases, lamps, sculpture and wall art, plus custom pieces made from your idea.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23e8163f' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M5 6h22M8 13h17M11 20h10M15 27h3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<p class="notice">Preview store. Products, prices and policies are samples, and nothing can be bought yet.</p>
+
+<header>
+  <a class="logo" href="#home" aria-label="Taz3D home">
+    <!-- Placeholder logo. Swap this SVG and word for the final artwork. -->
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22M8 13h17M11 20h10M15 27h3"/></svg>Taz3D
+  </a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a><a href="#custom">Custom art</a><a href="#about">About</a><a href="#help">Help</a>
+  </nav>
+  <a class="cart" href="#cart">Cart <b id="count">0</b></a>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="view" data-view="home" data-title="Taz3D shop">
+  <div class="hero">
+    <div>
+      <h1>Art that comes off the printer with a bit of a wild streak</h1>
+      <p>Vases, lamps, sculpture and wall pieces, built up layer by layer in colourful plastic.</p>
+      <p class="row"><a class="btn" href="#shop">Shop the collection</a><a class="btn line" href="#custom">Ask for custom art</a></p>
+    </div>
+    <img src="img/hero.webp" width="1700" height="1280" alt="A red twisted vase, a glowing mushroom lamp, a blue gyroid ball, a woven-look bone vase and a small black Tassie devil figure">
+  </div>
+  <div class="band">
+    <div class="head"><h2>Favourites to start with</h2><a href="#shop">See all pieces</a></div>
+    <div class="grid" id="featured"></div>
+  </div>
+  <div class="band cocoa split">
+    <div class="steps three">
+      <figure><img src="img/step-1.webp" loading="lazy" width="800" height="800" alt="Wireframe model of the Tassie devil"><figcaption>Your idea becomes a 3D model</figcaption></figure>
+      <figure><img src="img/step-2.webp" loading="lazy" width="800" height="800" alt="Plain grey model of the Tassie devil"><figcaption>You check the shape and size</figcaption></figure>
+      <figure><img src="img/step-3.webp" loading="lazy" width="800" height="800" alt="Finished black Tassie devil print"><figcaption>It is printed in your colours</figcaption></figure>
+    </div>
+    <div><h2>Want something nobody else has?</h2><p>Send a sketch, a photo or just a description. Pets, gifts, props, signs and strange ideas are all fair game.</p><a class="btn" href="#custom">Start a custom piece</a></div>
+  </div>
+  <div class="band"><h2>Shop by kind</h2><div class="kinds" id="kinds"></div></div>
+</section>
+
+<section class="view band" data-view="shop" data-title="Shop" hidden>
+  <h1>All pieces</h1>
+  <div class="tools">
+    <div class="chips" id="cats" role="group" aria-label="Filter by kind"></div>
+    <label class="find" for="search"><span class="sr">Search pieces</span><input id="search" type="search" placeholder="Search pieces"></label>
+    <label for="sort"><span class="sr">Sort by</span><select id="sort"><option value="">Our picks first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select></label>
+  </div>
+  <p id="found" role="status"></p>
+  <div class="grid" id="list"></div>
+</section>
+
+<section class="view" data-view="product" hidden><div id="product"></div></section>
+
+<section class="view" data-view="custom" data-title="Custom art" hidden>
+  <div class="band pink split">
+    <div><h1>Tell us what to make</h1><p>Describe the piece you have in mind and attach a sketch or photo if you have one. You get a price and a preview of the model before anything is printed.</p></div>
+    <img src="img/step-3.webp" width="800" height="800" alt="Black Tassie devil figure with a white chest band">
+  </div>
+  <div class="band">
+    <ol class="flow">
+      <li><h3>Request</h3><p>Fill in the form below with as much or as little as you know.</p></li>
+      <li><h3>Quote</h3><p>We reply with questions, a price and a time estimate.</p></li>
+      <li><h3>Model</h3><p>We send pictures of the 3D model for you to approve or change.</p></li>
+      <li><h3>Print</h3><p>We print it, clean it up by hand and ship it to you.</p></li>
+    </ol>
+    <form id="customForm" data-draft="custom" novalidate>
+      <fieldset><legend>The piece</legend>
+        <div class="two">
+          <label for="c-kind">What kind of piece?<select id="c-kind" name="Kind"><option>Figure or character of my own</option><option>Pet or animal</option><option>Vase or planter</option><option>Lamp</option><option>Wall art or sign</option><option>Prop or gift</option><option>Something else</option></select></label>
+          <label for="c-size">Rough size of the longest side<select id="c-size" name="Size"><option>Not sure yet</option><option>Up to 10 cm</option><option>10 to 20 cm</option><option>20 to 40 cm</option><option>Bigger than 40 cm</option></select></label>
+        </div>
+        <label for="c-idea">Your idea<textarea id="c-idea" name="Idea" rows="5" required placeholder="A sitting greyhound, about as tall as a mug, with one ear up"></textarea></label>
+        <div class="picks" role="group" aria-label="Colours you would like"><span>Colours you would like</span><div id="c-colors"></div></div>
+        <label for="c-files">Sketches, photos or 3D files<input id="c-files" type="file" multiple accept="image/*,.pdf,.stl,.obj,.3mf,.step,.stp"></label>
+        <ul id="c-list" class="files"></ul>
+      </fieldset>
+      <fieldset><legend>The practical bits</legend>
+        <div class="two">
+          <label for="c-qty">How many?<input id="c-qty" name="Quantity" type="number" min="1" value="1" inputmode="numeric"></label>
+          <label for="c-budget">Budget<select id="c-budget" name="Budget"><option>Not sure yet</option><option>Under $50</option><option>$50 to $150</option><option>$150 to $400</option><option>Over $400</option></select></label>
+          <label for="c-date">Needed by (optional)<input id="c-date" name="Needed by" type="date"></label>
+        </div>
+        <div class="two">
+          <label for="c-name">Your name<input id="c-name" name="Name" autocomplete="name" required></label>
+          <label for="c-email">Email<input id="c-email" name="Email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="check" for="c-ok"><input id="c-ok" type="checkbox" required><span>The artwork I am sending is mine, or I have permission to use it.</span></label>
+      </fieldset>
+      <p class="err" role="alert"></p>
+      <button class="btn">Review my request</button>
+    </form>
+    <div id="customDone" class="done" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+<section class="view" data-view="about" data-title="About" hidden>
+  <div class="band pink split">
+    <div><h1>Made one layer at a time</h1><p>Every piece starts as a drawing on a screen and grows upward from a flat plate, one thin line of melted plastic on top of another. We leave those lines showing. They catch the light, and they tell you how the piece was made.</p></div>
+    <img src="img/gyroid.webp" width="1000" height="1000" alt="Blue gyroid sculpture with visible print layers">
+  </div>
+  <div class="band"><h2>What the pieces are made of</h2>
+    <div class="mats">
+      <article style="--c:#ffd0d6"><h3>PLA</h3><p>A plastic made from plant starch, with rich colour and crisp detail. Used for vases, sculpture and wall art. It softens in heat, so keep it out of parked cars and off radiators.</p></article>
+      <article style="--c:#f7e3b4"><h3>PETG</h3><p>Tougher and better with warmth and water. Used for planters and lamp shades.</p></article>
+    </div>
+  </div>
+  <div class="band cocoa split">
+    <img src="img/trefoil-knot.webp" loading="lazy" width="1000" height="1000" alt="Cocoa coloured trefoil knot sculpture" style="background:#ffd0d6">
+    <div><h2>The people behind it</h2><p>This space is for the owner's story: who they are, how they got into printing, and a photo of the workshop. Send us a few lines and it goes here.</p></div>
+  </div>
+</section>
+
+<section class="view band" data-view="help" data-title="Help" hidden>
+  <h1>Help</h1><p class="lead">These answers are placeholders until the real shipping times and policies are agreed.</p>
+  <div class="faq">
+    <details open><summary>How long will my order take?</summary><p>Pieces are printed after you order. This sample store assumes about a week to print, plus delivery.</p></details>
+    <details><summary>What does shipping cost?</summary><p>The sample store charges a flat $8 per order.</p></details>
+    <details><summary>Will it look exactly like the picture?</summary><p>The shape will. Colours vary a little between rolls of filament, and fine layer lines are part of the look. The pictures here are computer renders of the models, to be replaced by photos.</p></details>
+    <details><summary>How do I clean a print?</summary><p>Dust it with a soft brush or wipe it with a damp cloth and mild soap. Keep it out of the dishwasher, because the heat will warp it.</p></details>
+    <details><summary>Can a vase hold water?</summary><p>Treat them as vases for dried stems. For fresh flowers, put a glass tube or jar inside.</p></details>
+    <details><summary>Can I return something?</summary><p>To be decided with the shop owner, including how returns work for custom pieces.</p></details>
+  </div>
+</section>
+
+<section class="view band" data-view="cart" data-title="Your cart" hidden><h1>Your cart</h1><div id="cart"></div></section>
+
+<section class="view band" data-view="checkout" data-title="Checkout" hidden>
+  <h1>Checkout</h1>
+  <div class="pay">
+    <form id="payForm" data-draft="checkout" novalidate>
+      <fieldset><legend>Contact and delivery</legend>
+        <label for="p-email">Email<input id="p-email" type="email" autocomplete="email" required></label>
+        <label for="p-name">Full name<input id="p-name" autocomplete="name" required></label>
+        <label for="p-street">Street address<input id="p-street" autocomplete="street-address" required></label>
+        <div class="two">
+          <label for="p-city">City<input id="p-city" autocomplete="address-level2" required></label>
+          <label for="p-region">State or region<input id="p-region" autocomplete="address-level1"></label>
+          <label for="p-post">Postcode or ZIP<input id="p-post" autocomplete="postal-code" required></label>
+          <label for="p-country">Country<input id="p-country" autocomplete="country-name" required></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Payment</legend><p>Card, Apple Pay and similar options will appear here once a payment provider is connected. This preview takes no payment details.</p></fieldset>
+      <p class="err" role="alert"></p>
+      <button class="btn">Place sample order</button>
+    </form>
+    <aside id="summary"></aside>
+  </div>
+</section>
+
+<section class="view band" data-view="thanks" data-title="Sample order placed" hidden><div class="done"><h1>That is how an order ends</h1><p>In the live shop, the customer would see an order number here and get an email. Nothing was charged and nothing was sent.</p><a class="btn" href="#shop">Back to the shop</a></div></section>
+</main>
+
+<footer>
+  <div><strong>Taz3D</strong><p>3D printed art and custom pieces.</p></div>
+  <nav aria-label="Shop links"><h2>Shop</h2><span id="footcats"></span></nav>
+  <nav aria-label="More links"><h2>More</h2><a href="#custom">Custom art</a><a href="#about">About</a><a href="#help">Shipping and care</a><a href="#cart">Cart</a></nav>
+</footer>
+<div id="toast" role="status" hidden></div>
+
+<script src="js/catalog.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
