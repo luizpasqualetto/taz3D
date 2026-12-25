@@ -4,17 +4,18 @@ First version of a shop for 3D printed art and custom pieces. Products, prices, 
 
 ## See it
 
-Run a small web server in this folder and open the address it prints:
+    node tools/build.js
+    python3 -m http.server 8000 --directory dist
 
-    python3 -m http.server 8000
-
-It has no build step, so any static host (GitHub Pages, Netlify and so on) can serve it as is.
+This makes the real site in `dist/` (Node 20 or newer, nothing to install). Opening the folder unbuilt also works for a quick look, but Google can't read separate products there.
 
 ## Where things are
 
 - `index.html`: all the pages and their text (home, shop, custom art, about, help, cart, checkout).
 - `js/catalog.js`: the Shopify address, plus the sample products shown until there is one.
 - `js/shop.js`: reads products, prices and stock from Shopify and hands the cart to its checkout.
+- `js/parts.js`: product cards and pages, and the title and description Google shows for each page.
+- `tools/build.js`: turns all of this into one page per product and category.
 - `css/site.css`: colours, type and layout.
 - `js/app.js`: shop filters, cart and forms. The cart is kept in the visitor's browser.
 - `js/models.js`, `js/stage.js`, `js/viewer.js`: the 3D models customers can turn around.
@@ -27,9 +28,25 @@ The logo is `img/taz3d-logo-on-dark.svg` (`img/taz3d-logo.svg` for light backgro
 Put the store's address in `js/catalog.js`, for example `shopify: 'your-store.myshopify.com'`. The samples then disappear, and products and prices are edited in Shopify.
 
 - The store needs a paid plan with its online store password turned off, and products must be active and published to the Online Store.
-- A product's "type" becomes its category in the shop.
+- A product's "type" becomes its category in the shop. Pick names that read well after "3D printed", such as Lamps or Wall art, because Google shows them that way.
 - Products in a collection with the handle `featured` appear on the home page. Without one, the first six do.
 - An option called Color or Colour shows swatches when Shopify, or the colour list in `catalog.js`, knows every colour in it. Otherwise it shows names.
+
+## Being found on Google
+
+Every product, category and section gets its own address, title, description and sharing preview. Products also carry price, stock, colour and size details in the form Google reads. `sitemap.xml` lists them all.
+
+**Google stays blocked** until both `site.url` and `shopify` are set in `js/catalog.js`, so the sample products can't end up in search results. `site.area` adds the place the client sells in to the titles.
+
+To go live:
+
+1. Set `site.url`, `site.area` and `shopify` in `js/catalog.js`.
+2. On the host, set the build command to `node tools/build.js` and the folder to publish to `dist`. It must show `404.html` for unknown addresses, which also displays products added since the last build.
+3. Keep Google's copy of prices fresh: create a deploy hook on the host, then in Shopify open Settings > Notifications > Webhooks and add it for Product creation, Product update and Product deletion. Visitors always see live prices, even between builds. Treat the hook address as a password.
+4. Redirect Shopify's own storefront to this site, or the same products show up at two addresses.
+5. Add the site to Google Search Console and submit `sitemap.xml`, then check a product with Google's Rich Results Test.
+
+If Shopify can't be reached, the build stops and the version already online stays.
 
 ## Keeping it safe
 
@@ -40,6 +57,7 @@ Put the store's address in `js/catalog.js`, for example `shopify: 'your-store.my
 
 ## Before it can take orders
 
+- A host and a domain
 - A Shopify store with real products, prices, photos and payments turned on
 - A full test order against that store
 - Somewhere for custom art requests and their files to go
