@@ -5,6 +5,9 @@
 <title>Taz3D shop</title>
 <meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Dark violet-black with red-orange and bone, square edges, printed-layer details and angular lettering.">
 <meta name="description" content="3D printed vases, lamps, sculpture and wall art, plus custom pieces made from your idea.">
+<!-- Only our own scripts may run, and data may only go to Shopify. The sha256 is the importmap below. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ij7DEjy6sCVM1MXDVaHDnKEzW0x/exxa/fp0cAvkUro='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.shopify.com; connect-src 'self' https://*.myshopify.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
@@ -175,6 +178,7 @@
 <div id="toast" role="status" hidden></div>
 
 <script src="js/catalog.js"></script>
+<script src="js/shop.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

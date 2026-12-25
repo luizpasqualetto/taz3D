@@ -1,6 +1,8 @@
 /* Taz3D catalogue. Every product, price and size here is a SAMPLE.
-   Edit this file to change what the shop sells. */
+   They show only while `shopify` is empty. Once it holds the store's address, products and
+   prices come from Shopify and are edited there. */
 window.TAZ = {
+  shopify: '', // for example 'your-store.myshopify.com'. The address only, never a key or password.
   currency: 'USD',
   shipping: 8,
   colors: {
