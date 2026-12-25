@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Taz3D shop</title>
+<title>3D printed art and custom pieces | Taz3D</title>
+<!-- Taken out by tools/build.js when it makes the real site. -->
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Dark violet-black with red-orange and bone, square edges, printed-layer details and angular lettering.">
 <meta name="description" content="3D printed vases, lamps, sculpture and wall art, plus custom pieces made from your idea.">
 <!-- Only our own scripts may run, and data may only go to Shopify. The sha256 is the importmap below. -->
@@ -34,7 +36,7 @@
 
 <main id="main" tabindex="-1">
 
-<section class="view" data-view="home" data-title="Taz3D shop">
+<section class="view" data-view="home">
   <div class="hero">
     <div>
       <h1>Art that comes off the printer with a bit of a wild streak</h1>
@@ -58,7 +60,7 @@
   <div class="band"><h2>Shop by kind</h2><div class="kinds" id="kinds"></div></div>
 </section>
 
-<section class="view band" data-view="shop" data-title="Shop" hidden>
+<section class="view band" data-view="shop" hidden>
   <h1>All pieces</h1>
   <div class="tools">
     <div class="chips" id="cats" role="group" aria-label="Filter by kind"></div>
@@ -71,7 +73,7 @@
 
 <section class="view" data-view="product" hidden><div id="product"></div></section>
 
-<section class="view" data-view="custom" data-title="Custom art" hidden>
+<section class="view" data-view="custom" hidden>
   <div class="band lead-in split">
     <div><h1>Tell us what to make</h1><p>Describe the piece you have in mind and attach a sketch or photo if you have one. You get a price and a preview of the model before anything is printed.</p></div>
     <img src="img/step-3.webp" width="800" height="800" alt="Orange Tassie devil figure with a white chest band">
@@ -113,7 +115,7 @@
   </div>
 </section>
 
-<section class="view" data-view="about" data-title="About" hidden>
+<section class="view" data-view="about" hidden>
   <div class="band lead-in split">
     <div><h1>Made one layer at a time</h1><p>Every piece starts as a drawing on a screen and grows upward from a flat plate, one thin line of melted plastic on top of another. We leave those lines showing. They catch the light, and they tell you how the piece was made.</p></div>
     <img src="img/gyroid.webp" width="1000" height="1000" alt="Bone coloured gyroid sculpture with visible print layers">
@@ -130,7 +132,7 @@
   </div>
 </section>
 
-<section class="view band" data-view="help" data-title="Help" hidden>
+<section class="view band" data-view="help" hidden>
   <h1>Help</h1><p class="lead">These answers are placeholders until the real shipping times and policies are agreed.</p>
   <div class="faq">
     <details open><summary>How long will my order take?</summary><p>Pieces are printed after you order. This sample store assumes about a week to print, plus delivery.</p></details>
@@ -142,9 +144,9 @@
   </div>
 </section>
 
-<section class="view band" data-view="cart" data-title="Your cart" hidden><h1>Your cart</h1><div id="cart"></div></section>
+<section class="view band" data-view="cart" hidden><h1>Your cart</h1><div id="cart"></div></section>
 
-<section class="view band" data-view="checkout" data-title="Checkout" hidden>
+<section class="view band" data-view="checkout" hidden>
   <h1>Checkout</h1>
   <div class="pay">
     <form id="payForm" data-draft="checkout" novalidate>
@@ -167,7 +169,9 @@
   </div>
 </section>
 
-<section class="view band" data-view="thanks" data-title="Sample order placed" hidden><div class="done"><h1>That is how an order ends</h1><p>In the live shop, the customer would see an order number here and get an email. Nothing was charged and nothing was sent.</p><a class="btn" href="#shop">Back to the shop</a></div></section>
+<section class="view band" data-view="thanks" hidden><div class="done"><h1>That is how an order ends</h1><p>In the live shop, the customer would see an order number here and get an email. Nothing was charged and nothing was sent.</p><a class="btn" href="#shop">Back to the shop</a></div></section>
+
+<section class="view band" data-view="missing" hidden><h1>That page is not here</h1><p>The piece may have sold for good, or the link may be mistyped.</p><a class="btn" href="#shop">See all pieces</a></section>
 </main>
 
 <footer>
@@ -179,6 +183,7 @@
 
 <script src="js/catalog.js"></script>
 <script src="js/shop.js"></script>
+<script src="js/parts.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
