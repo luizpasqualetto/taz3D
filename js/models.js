@@ -123,11 +123,11 @@ export const builders = {
   },
 
   'mushroom-lamp': c => group(
-    mesh(vessel((a, t) => mix(0.62, 0.24, smooth(0, 0.55, t)) + 0.02 * sin(a * 24), 1.35), plastic('#eadfce')),
+    mesh(vessel((a, t) => mix(0.62, 0.24, smooth(0, 0.55, t)) + 0.02 * sin(a * 24), 1.35), plastic('#f7e8d2')),
     mesh(vessel((a, t) => max(0.02, 1.12 * sqrt(max(0, 1 - t ** 2.3))) * (1 + 0.028 * sin(a * 36)) * (0.94 + 0.06 * smooth(0, 0.12, t)), 1.0, { cols: 432, open: true }), plastic(c, { glow: 0.55 }), 0, 1.1)),
 
   'column-lamp': c => group(
-    mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.14, 80), plastic('#6b3a1e'), 0, 0.07),
+    mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.14, 80), plastic('#8e1f2a'), 0, 0.07),
     mesh(vessel((a, t) => (0.5 + 0.05 * sin(t * Math.PI)) * (1 + 0.16 * cos(a * 6 + t * 5.2)), 2.7, { cols: 300 }), plastic(c, { glow: 0.5 }), 0, 0.14)),
 
   'gyroid': (c, n = 120) => {
@@ -180,7 +180,7 @@ export const builders = {
       const q = vessel(x => hex(x), h, { cols: 6, rows: 1, wall: 0.06, floorAt: 0 }).toNonIndexed(); q.computeVertexNormals();
       g.add(mesh(q, plastic(c), d * cos(a), 0, d * sin(a))); });
     const pen = (m, x, z, rx, rz, l) => { const o = new THREE.Group(); o.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, l, 20), new THREE.MeshStandardMaterial({ color: m, roughness: 0.4 }), 0, l / 2)); o.position.set(x, 0.05, z); o.rotation.set(rx, 0, rz); g.add(o); };
-    pen('#e8163f', 0.05, 0, 0.08, -0.13, 2.5); pen('#fff', -0.08, 0.05, -0.05, 0.12, 2.35); pen('#2a1508', 0.05, -0.75, -0.08, -0.1, 2.2);
+    pen('#ff4b2e', 0.05, 0, 0.08, -0.13, 2.5); pen('#fff', -0.08, 0.05, -0.05, 0.12, 2.35); pen('#8f8799', 0.05, -0.75, -0.08, -0.1, 2.2);
     return g;
   },
 
@@ -222,13 +222,13 @@ export const builders = {
       d = join(d, cap(x, y, z, [0, 0.25, -0.45], [0.55, 0.16, -0.95], 0.14), 0.15);
       return max(d, 0.005 - y);
     };
-    const bone = plastic('#f6ecdd'), ink = new THREE.MeshStandardMaterial({ color: '#120b08', roughness: 0.15 });
+    const bone = plastic('#fff3e0'), ink = new THREE.MeshStandardMaterial({ color: '#120b08', roughness: 0.15 });
     const lo = [-0.95, -0.06, -1.15], hi = [0.95, 2.5, 1.05];
     const g = group(
       mesh(fieldMesh(body, lo, hi, n), plastic(c)),
       mesh(fieldMesh((x, y, z) => max(torso(x, y, z) - 0.022, abs(y - 1.0 - 0.75 * x * x) - 0.085, 0.05 - z), [-0.7, 0.7, 0], [0.7, 1.5, 0.75], 80), bone),
-      ball(1, plastic('#e8163f'), 0, 1.38, 0.62, [0.12, 0.03, 0.2]),
-      ball(1, new THREE.MeshPhysicalMaterial({ color: '#e8163f', roughness: 0.25, clearcoat: 1 }), 0, 1.73, 0.9, [0.11, 0.08, 0.07]));
+      ball(1, plastic('#8e1f2a'), 0, 1.38, 0.62, [0.12, 0.03, 0.2]),
+      ball(1, new THREE.MeshPhysicalMaterial({ color: c === '#2b2134' ? '#ff4b2e' : '#231a2b', roughness: 0.25, clearcoat: 1 }), 0, 1.73, 0.9, [0.11, 0.08, 0.07]));
     for (const d of [-1, 1]) {
       g.add(ball(1, bone, d * 0.23, 1.89, 0.53, [0.12, 0.13, 0.08]), ball(0.055, ink, d * 0.21, 1.89, 0.6));
       const up = mesh(new THREE.ConeGeometry(0.045, 0.15, 14), bone, d * 0.13, 1.45, 0.79); up.rotation.x = Math.PI; g.add(up);

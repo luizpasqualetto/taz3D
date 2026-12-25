@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Taz3D shop</title>
-<meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Bright pink, red and cocoa brown with chunky rounded lettering.">
+<meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Dark violet-black with red-orange and bone, square edges, printed-layer details and angular lettering.">
 <meta name="description" content="3D printed vases, lamps, sculpture and wall art, plus custom pieces made from your idea.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23e8163f' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M5 6h22M8 13h17M11 20h10M15 27h3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
@@ -19,8 +21,7 @@
 
 <header>
   <a class="logo" href="#home" aria-label="Taz3D home">
-    <!-- Placeholder logo. Swap this SVG and word for the final artwork. -->
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22M8 13h17M11 20h10M15 27h3"/></svg>Taz3D
+    <img src="img/taz3d-logo-on-dark.svg" width="1561" height="512" alt="">
   </a>
   <nav aria-label="Main">
     <a href="#shop">Shop</a><a href="#custom">Custom art</a><a href="#about">About</a><a href="#help">Help</a>
@@ -37,17 +38,17 @@
       <p>Vases, lamps, sculpture and wall pieces, built up layer by layer in colourful plastic.</p>
       <p class="row"><a class="btn" href="#shop">Shop the collection</a><a class="btn line" href="#custom">Ask for custom art</a></p>
     </div>
-    <img src="img/hero.webp" width="1700" height="1280" alt="A red twisted vase, a glowing mushroom lamp, a blue gyroid ball, a woven-look bone vase and a small black Tassie devil figure">
+    <img src="img/hero.webp" width="1700" height="1280" alt="A 3D printer nozzle finishing a tall twisted vase on a gridded build plate, with a glowing orange mushroom lamp, a gyroid ball, a maroon vase and an orange Tassie devil figure around it">
   </div>
   <div class="band">
     <div class="head"><h2>Favourites to start with</h2><a href="#shop">See all pieces</a></div>
     <div class="grid" id="featured"></div>
   </div>
-  <div class="band cocoa split">
+  <div class="band night split">
     <div class="steps three">
       <figure><img src="img/step-1.webp" loading="lazy" width="800" height="800" alt="Wireframe model of the Tassie devil"><figcaption>Your idea becomes a 3D model</figcaption></figure>
       <figure><img src="img/step-2.webp" loading="lazy" width="800" height="800" alt="Plain grey model of the Tassie devil"><figcaption>You check the shape and size</figcaption></figure>
-      <figure><img src="img/step-3.webp" loading="lazy" width="800" height="800" alt="Finished black Tassie devil print"><figcaption>It is printed in your colours</figcaption></figure>
+      <figure><img src="img/step-3.webp" loading="lazy" width="800" height="800" alt="Finished orange Tassie devil print"><figcaption>It is printed in your colours</figcaption></figure>
     </div>
     <div><h2>Want something nobody else has?</h2><p>Send a sketch, a photo or just a description. Pets, gifts, props, signs and strange ideas are all fair game.</p><a class="btn" href="#custom">Start a custom piece</a></div>
   </div>
@@ -68,9 +69,9 @@
 <section class="view" data-view="product" hidden><div id="product"></div></section>
 
 <section class="view" data-view="custom" data-title="Custom art" hidden>
-  <div class="band pink split">
+  <div class="band lead-in split">
     <div><h1>Tell us what to make</h1><p>Describe the piece you have in mind and attach a sketch or photo if you have one. You get a price and a preview of the model before anything is printed.</p></div>
-    <img src="img/step-3.webp" width="800" height="800" alt="Black Tassie devil figure with a white chest band">
+    <img src="img/step-3.webp" width="800" height="800" alt="Orange Tassie devil figure with a white chest band">
   </div>
   <div class="band">
     <ol class="flow">
@@ -110,18 +111,18 @@
 </section>
 
 <section class="view" data-view="about" data-title="About" hidden>
-  <div class="band pink split">
+  <div class="band lead-in split">
     <div><h1>Made one layer at a time</h1><p>Every piece starts as a drawing on a screen and grows upward from a flat plate, one thin line of melted plastic on top of another. We leave those lines showing. They catch the light, and they tell you how the piece was made.</p></div>
-    <img src="img/gyroid.webp" width="1000" height="1000" alt="Blue gyroid sculpture with visible print layers">
+    <img src="img/gyroid.webp" width="1000" height="1000" alt="Bone coloured gyroid sculpture with visible print layers">
   </div>
   <div class="band"><h2>What the pieces are made of</h2>
     <div class="mats">
-      <article style="--c:#ffd0d6"><h3>PLA</h3><p>A plastic made from plant starch, with rich colour and crisp detail. Used for vases, sculpture and wall art. It softens in heat, so keep it out of parked cars and off radiators.</p></article>
-      <article style="--c:#f7e3b4"><h3>PETG</h3><p>Tougher and better with warmth and water. Used for planters and lamp shades.</p></article>
+      <article><h3>PLA</h3><p>A plastic made from plant starch, with rich colour and crisp detail. Used for vases, sculpture and wall art. It softens in heat, so keep it out of parked cars and off radiators.</p></article>
+      <article><h3>PETG</h3><p>Tougher and better with warmth and water. Used for planters and lamp shades.</p></article>
     </div>
   </div>
-  <div class="band cocoa split">
-    <img src="img/trefoil-knot.webp" loading="lazy" width="1000" height="1000" alt="Cocoa coloured trefoil knot sculpture" style="background:#ffd0d6">
+  <div class="band night split">
+    <img src="img/trefoil-knot.webp" loading="lazy" width="1000" height="1000" alt="Orange trefoil knot sculpture" style="background-color:#fff3e0">
     <div><h2>The people behind it</h2><p>This space is for the owner's story: who they are, how they got into printing, and a photo of the workshop. Send us a few lines and it goes here.</p></div>
   </div>
 </section>
@@ -167,7 +168,7 @@
 </main>
 
 <footer>
-  <div><strong>Taz3D</strong><p>3D printed art and custom pieces.</p></div>
+  <div><img src="img/taz3d-logo-on-dark.svg" width="1561" height="512" loading="lazy" alt="Taz3D"><p>3D printed art and custom pieces.</p></div>
   <nav aria-label="Shop links"><h2>Shop</h2><span id="footcats"></span></nav>
   <nav aria-label="More links"><h2>More</h2><a href="#custom">Custom art</a><a href="#about">About</a><a href="#help">Shipping and care</a><a href="#cart">Cart</a></nav>
 </footer>

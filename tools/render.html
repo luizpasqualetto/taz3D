@@ -13,13 +13,22 @@ const out = () => document.getElementById('c').toDataURL('image/webp', 0.86);
 window.product = id => { const p = TAZ.products.find(p => p.id === id); stage.show(builders[id](C[p.colors[0]].hex)); stage.holder.rotation.y = yaw[id] || 0; stage.draw(1000, 1000, { fit: fit[id] || 1.2, pitch: pitch[id] }); return out(); };
 window.hero = () => {
   const g = new THREE.Group(), put = (id, col, x, z, s, r = 0) => { const o = builders[id](C[col].hex); o.position.set(x, 0, z); o.scale.setScalar(s); o.rotation.y = r; g.add(o); };
-  put('twister-vase', 'red', 0.1, -0.5, 1.3); put('mushroom-lamp', 'sun', 2.05, -0.9, 1.05); put('tassie-devil', 'ink', -1.35, 0.75, 0.78, 0.25);
-  put('gyroid', 'sky', 1.35, 0.95, 0.62, 0.4); put('ripple-vase', 'bone', -1.75, -1.1, 1.05);
-  stage.show(g); stage.holder.rotation.y = 0; stage.draw(1700, 1280, { fit: 0.84, pitch: 0.2 }); return out();
+  put('twister-vase', 'bone', 0.1, -0.5, 1.2); put('mushroom-lamp', 'orange', 2.05, -0.8, 1.05); put('tassie-devil', 'orange', -1.3, 0.8, 0.8, 0.25);
+  put('gyroid', 'steel', 1.3, 1, 0.62, 0.4); put('ripple-vase', 'maroon', -1.8, -0.95, 1.05);
+  // The build plate, and a nozzle finishing the rim of the tall vase.
+  const mat = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...o }), add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
+  add(new THREE.BoxGeometry(6.8, 0.14, 4.6), mat('#3b2e47'), 0, -0.075, 0); add(new THREE.BoxGeometry(6.8, 0.05, 4.6), mat('#ff4b2e'), 0, -0.19, 0);
+  for (let i = -16; i <= 16; i++) add(new THREE.BoxGeometry(0.012, 0.004, 4.4), mat(i % 4 ? '#57476a' : '#8a789c'), i * 0.2, -0.004, 0);
+  for (let i = -11; i <= 11; i++) add(new THREE.BoxGeometry(6.6, 0.004, 0.012), mat(i % 4 ? '#57476a' : '#8a789c'), 0, -0.004, i * 0.2);
+  const nx = 0.72, nz = 0.42, ny = 3.02, metal = { metalness: 0.75, roughness: 0.35 };
+  add(new THREE.CylinderGeometry(0.17, 0.035, 0.24, 6), mat('#d9a05a', metal), nx, ny + 0.12, nz); add(new THREE.BoxGeometry(0.5, 0.26, 0.42), mat('#ff4b2e'), nx, ny + 0.37, nz);
+  for (let i = 0; i < 5; i++) add(new THREE.BoxGeometry(0.56, 0.05, 0.48), mat('#a59caf', metal), nx, ny + 0.56 + i * 0.09, nz);
+  add(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 20), mat('#f7e8d2'), nx, ny + 1.15, nz);
+  stage.show(g); stage.holder.rotation.y = 0; stage.draw(1700, 1280, { fit: 0.9, pitch: 0.3 }); return out();
 };
 window.step = n => {
-  const o = builders['tassie-devil'](n === 2 ? C.ink.hex : '#cfc6bd', n === 0 ? 34 : 116);
-  if (n < 2) o.traverse(m => { if (m.isMesh) m.material = n ? new THREE.MeshStandardMaterial({ color: '#c9c0b8', roughness: 0.9 }) : new THREE.MeshBasicMaterial({ color: '#2a1508', wireframe: true }); });
+  const o = builders['tassie-devil'](n === 2 ? C.orange.hex : '#cfc6bd', n === 0 ? 34 : 116);
+  if (n < 2) o.traverse(m => { if (m.isMesh) m.material = n ? new THREE.MeshStandardMaterial({ color: '#c9c0b8', roughness: 0.9 }) : new THREE.MeshBasicMaterial({ color: '#ff4b2e', wireframe: true }); });
   stage.show(o); if (!n) o.traverse(m => { m.castShadow = false; });
   stage.holder.rotation.y = -0.42; stage.draw(800, 800, { fit: 1.2 }); return out();
 };

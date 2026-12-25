@@ -11,7 +11,7 @@ export function makeStage(canvas, { preserve = false } = {}) {
   const key = new THREE.DirectionalLight('#fff4e8', 2.6); key.position.set(-2.4, 8, 3.4); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#2a1508', opacity: 0.3 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#150d1b', opacity: 0.38 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   const holder = new THREE.Group(); scene.add(key, floor, holder);
   let box = new THREE.Box3();

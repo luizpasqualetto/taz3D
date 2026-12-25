@@ -8,7 +8,7 @@
   const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
   const byId = id => products.find(p => p.id === id);
   const priceOf = (p, size) => Math.round(p.price * p.sizes[size][2]);
-  const tile = p => `style="--c:${p.bg}"`, dark = p => p.dark ? ' dark' : '';
+  const tile = p => `style="--c:${p.bg}"`, tone = p => (p.glow ? ' glow' : '') + (['#fff3e0', '#ff4b2e'].includes(p.bg) ? ' light' : '');
   const HOME_TITLE = document.title;
 
   /* Cart: [{ id, color, size, qty }] */
@@ -16,7 +16,7 @@
   const totals = () => cart.reduce((s, l) => s + priceOf(byId(l.id), l.size) * l.qty, 0);
   function saveCart() { store('localStorage', 'taz3d-cart', cart); $('#count').textContent = cart.reduce((s, l) => s + l.qty, 0); }
 
-  const card = p => `<a class="card" href="#product-${p.id}"><div class="pic${dark(p)}" ${tile(p)}><img src="img/${p.id}.webp" width="1000" height="1000" loading="lazy" alt=""></div><div><h3>${p.name}<small>${p.cat}</small></h3><span>${p.sizes.length > 1 ? 'From ' : ''}${money(p.price)}</span></div></a>`;
+  const card = p => `<a class="card" href="#product-${p.id}"><div class="pic${tone(p)}" ${tile(p)}><img src="img/${p.id}.webp" width="1000" height="1000" loading="lazy" alt=""></div><div><h3>${p.name}<small>${p.cat}</small></h3><span>${p.sizes.length > 1 ? 'From ' : ''}${money(p.price)}</span></div></a>`;
 
   /* Shop */
   let cat = '';
@@ -37,7 +37,7 @@
     const pick = { color: p.colors[0], size: 0, qty: 1 }, mine = ++visit;
     $('#product').innerHTML = `<div class="band item">
       <a class="back" href="#shop-${slug(p.cat)}">Back to ${p.cat.toLowerCase()}</a>
-      <div class="shot${dark(p)}" ${tile(p)}><img src="img/${p.id}.webp" width="1000" height="1000" alt="${p.name} in ${colors[pick.color].name}"><canvas hidden tabindex="0" role="img" aria-label="${p.name} in 3D. Use the left and right arrow keys to turn it."></canvas><p hidden>Drag to turn it around</p></div>
+      <div class="shot${tone(p)}" ${tile(p)}><img src="img/${p.id}.webp" width="1000" height="1000" alt="${p.name} in ${colors[pick.color].name}"><canvas hidden tabindex="0" role="img" aria-label="${p.name} in 3D. Use the left and right arrow keys to turn it."></canvas><p hidden>Drag to turn it around</p></div>
       <form><h1>${p.name}</h1><p class="price"></p><p>${p.blurb}</p>
         <fieldset class="opts"><legend>Colour: <span id="colorName"></span></legend><div>${p.colors.map((c, i) => `<label class="sw"><input type="radio" name="color" value="${c}" aria-label="${colors[c].name}" ${i ? '' : 'checked'}><i style="--s:${colors[c].hex}"></i></label>`).join('')}</div></fieldset>
         <fieldset class="opts"><legend>Size</legend><div>${p.sizes.map((s, i) => `<label class="sz"><input type="radio" name="size" value="${i}" ${i ? '' : 'checked'}><span>${s[0]}<small>${s[1]}</small></span></label>`).join('')}</div></fieldset>
@@ -68,7 +68,7 @@
   /* Cart and checkout */
   const sums = () => `<div><span>Pieces</span><span>${money(totals())}</span></div><div><span>Shipping (sample rate)</span><span>${money(shipping)}</span></div><div class="total"><span>Total</span><span>${money(totals() + shipping)}</span></div>`;
   function drawCart() {
-    $('#cart').innerHTML = cart.length ? cart.map((l, i) => { const p = byId(l.id); return `<div class="line-item"><a class="shot${dark(p)}" ${tile(p)} href="#product-${p.id}" aria-label="${p.name}"><img src="img/${p.id}.webp" alt=""></a><div><h3>${p.name}</h3><p>${colors[l.color].name}, ${p.sizes[l.size][0].toLowerCase()}</p><button class="x" data-i="${i}" data-x aria-label="Remove ${p.name}">Remove</button></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="One fewer ${p.name}">−</button><output>${l.qty}</output><button data-i="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div><b>${money(priceOf(p, l.size) * l.qty)}</b></div>`; }).join('') + `<div class="sum">${sums()}<a class="btn" href="#checkout">Go to checkout</a></div>`
+    $('#cart').innerHTML = cart.length ? cart.map((l, i) => { const p = byId(l.id); return `<div class="line-item"><a class="shot${tone(p)}" ${tile(p)} href="#product-${p.id}" aria-label="${p.name}"><img src="img/${p.id}.webp" alt=""></a><div><h3>${p.name}</h3><p>${colors[l.color].name}, ${p.sizes[l.size][0].toLowerCase()}</p><button class="x" data-i="${i}" data-x aria-label="Remove ${p.name}">Remove</button></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="One fewer ${p.name}">−</button><output>${l.qty}</output><button data-i="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div><b>${money(priceOf(p, l.size) * l.qty)}</b></div>`; }).join('') + `<div class="sum">${sums()}<a class="btn" href="#checkout">Go to checkout</a></div>`
       : '<p>Nothing in here yet.</p><a class="btn" href="#shop">Find something you like</a>';
   }
   $('#cart').addEventListener('click', e => {
@@ -140,7 +140,7 @@
   $('#skip').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 
   $('#featured').innerHTML = products.filter(p => p.featured).map(card).join('');
-  $('#kinds').innerHTML = categories.map(c => { const p = products.filter(p => p.cat === c).at(-1); return `<a class="${dark(p)}" ${tile(p)} href="#shop-${slug(c)}">${c}<img src="img/${p.id}.webp" width="1000" height="1000" loading="lazy" alt=""></a>`; }).join('');
+  $('#kinds').innerHTML = categories.map(c => { const p = products.filter(p => p.cat === c).at(-1); return `<a class="${tone(p)}" ${tile(p)} href="#shop-${slug(c)}">${c}<img src="img/${p.id}.webp" width="1000" height="1000" loading="lazy" alt=""></a>`; }).join('');
   $('#footcats').innerHTML = categories.map(c => `<a href="#shop-${slug(c)}">${c}</a>`).join('');
   addEventListener('hashchange', route); saveCart(); route();
 }

@@ -19,7 +19,7 @@ It has no build step, so any static host (GitHub Pages, Netlify and so on) can s
 - `js/models.js`, `js/stage.js`, `js/viewer.js`: the 3D models customers can turn around.
 - `img/`: product pictures, rendered from those models by `node tools/render.js` (needs Playwright).
 
-The logo in the page header is a placeholder.
+The logo is `img/taz3d-logo-on-dark.svg` (`img/taz3d-logo.svg` for light backgrounds), with `img/favicon*` for browser tabs and phone home screens.
 
 ## Before it can take orders
 
