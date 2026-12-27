@@ -21,7 +21,7 @@
   const on = (sel, type, run) => $(sel)?.addEventListener(type, run), fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
 
   /* Cart: [{ id, variant, qty }], where id is the product's `key`, the same in every language. Prices are never stored: they come from the product each time. */
-  const CART = live ? 'taz3d-cart-live' : 'taz3d-cart-sample', SENT = 'taz3d-checkout';
+  const CART = live ? 'taz3d-cart-live' : 'taz3d-cart-sample', SENT = 'taz3d-checkout', ASK = live ? 'taz3d-ask-live' : 'taz3d-ask-sample';
   const kept = store('localStorage', CART);
   let cart = (Array.isArray(kept) ? kept : []).filter(l => typeof l?.id === 'string' && typeof l.variant === 'string' && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 20);
   const variantOf = l => byKey(l.id)?.variants?.find(v => v.id === l.variant);
@@ -38,6 +38,7 @@
     const list = products.filter(p => (!cat || p.cat === cat) && (!q || fold([p.name, p.cat, p.blurb, p.material || '', ...(p.options || []).flatMap(o => o.values.map(v => v.name))].join(' ')).includes(q)));
     if (sort) list.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : (a.price - b.price) * (sort === 'low' ? 1 : -1));
     fill('#cats', parts.chips(cat));
+    const row = $('#cats'), now = row.querySelector('[aria-current]'); if (now) row.scrollLeft = now.offsetLeft - 16; // on phones the row scrolls sideways
     $('[data-view="shop"] h1').textContent = parts.heading(cat);
     $('#found').textContent = down ? t('The shop could not load just now. Please reload the page in a minute.') : list.length ? parts.count(list.length) : t('Nothing matches that. Try another word, or ask for it as custom art.');
     $('#list').innerHTML = list.map(card).join('');
@@ -64,7 +65,7 @@
     const show = () => {
       const v = chosen(), can = !!v?.available, btn = form.querySelector('.btn');
       form.querySelector('.price').textContent = parts.priceText(v);
-      btn.disabled = !can; btn.textContent = t(can ? 'Add to cart' : v ? 'Sold out' : 'Not available');
+      btn.disabled = !can; btn.textContent = can ? parts.addText(v, qty) : t(v ? 'Sold out' : 'Not available');
       for (const el of form.querySelectorAll('[data-name]')) el.textContent = picks[el.dataset.name];
       form.querySelector('output').textContent = qty;
       const img = $('#product .shot img'), src = parts.file(v?.img || p.img || ''); if (img && src && img.getAttribute('src') !== src) img.src = src;
@@ -72,6 +73,7 @@
     show();
     form.addEventListener('change', e => { const i = +e.target.name.slice(1); picks[i] = e.target.value; if (i === colour) viewer?.color(hex()); show(); });
     form.addEventListener('click', e => { const d = e.target.dataset.d; if (d) { qty = Math.min(20, Math.max(1, qty + +d)); show(); } });
+    form.querySelector('[data-ask]').addEventListener('click', () => { const v = chosen() || start; store('sessionStorage', ASK, { id: p.key, variant: v.id, qty, fresh: true, idea: store('sessionStorage', ASK)?.idea }); });
     form.addEventListener('submit', e => {
       e.preventDefault(); const v = chosen(); if (!v?.available) return;
       const same = cart.find(l => l.variant === v.id);
@@ -85,6 +87,8 @@
       if (mine !== visit) return;
       canvas.hidden = false;
       viewer = m.view(canvas, p.id, hex());
+      const views = $('#product .views'); views.hidden = false;
+      views.onclick = e => { const b = e.target.closest('button'); if (!b) return; viewer?.look(b.dataset.look); for (const o of views.children) o.setAttribute('aria-pressed', o === b); };
       shot.querySelector('img').hidden = true; shot.querySelector('p').hidden = false;
     }).catch(() => { canvas.hidden = true; });
   }
@@ -148,12 +152,13 @@
     for (const f of fields()) if (f.selectedIndex === -1) f.selectedIndex = 0; // chosen in the other language
     form.addEventListener('input', () => store('sessionStorage', key, Object.fromEntries(fields().map(f => [f.id, f.type === 'checkbox' ? f.checked : f.value]))));
   }
-  on('#c-files', 'change', e => { $('#c-list').innerHTML = [...e.target.files].map(f => `<li>${esc(f.name)}</li>`).join(''); });
+  on('#c-files', 'change', e => { $('#c-list').innerHTML = [...e.target.files].map(f => `<li>${esc(f.name)}</li>`).join(''); needOk(); });
   on('#customForm', 'submit', e => {
     e.preventDefault(); const form = e.target; if (!valid(form)) return;
     const rows = [...form.elements].filter(f => f.name && f.value.trim()).map(f => [t(f.name), f.value]);
     const cols = $$('#c-colors :checked').map(c => c.dataset.color), files = [...$('#c-files').files].map(f => f.name);
     if (cols.length) rows.splice(3, 0, [t('Colours'), cols.join(', ')]); if (files.length) rows.push([t('Files'), files.join(', ')]);
+    if (ask) rows.unshift([t('Piece'), askText()]);
     const done = $('#customDone');
     done.innerHTML = `<h2>${t('Here is your request')}</h2><p>${t('This is a preview, so it has not been sent to anyone. In the live shop it would go to the Taz3D inbox.')}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><button class="btn line" type="button">${t('Go back and edit')}</button>`;
     form.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView();
@@ -162,6 +167,48 @@
   on('#payForm', 'submit', e => {
     e.preventDefault(); if (!valid(e.target)) return;
     e.target.reset(); store('sessionStorage', 'taz3d-draft-checkout', null); cart = []; saveCart(); location.assign(link('thanks'));
+  });
+
+  /* Asking about a shop piece: the custom form opens with that piece filled in.
+     Kept as { id, variant, qty, lang, idea }, where idea is the sentence we wrote, so that we never replace the customer's own. */
+  let ask = null;
+  const KIND = [['Vases and planters', 'Vase or planter'], ['Lamps', 'Lamp'], ['Sculpture', 'A sculpture'], ['Wall art', 'Wall art or sign'], ['Desk pieces', 'Desk piece']];
+  const askNotes = () => variantOf(ask).picks.map((name, i) => { const note = byKey(ask.id).options[i].values.find(v => v.name === name)?.note; return note ? `${name} (${note})` : name; }).join(', ');
+  const askText = () => [byKey(ask.id).name, askNotes()].filter(Boolean).join(', ');
+  function askSize() {
+    // '24 × 24 cm' or '16 cm tall' say how big the piece is. 'fits a 9 cm pot' does not.
+    const p = byKey(ask.id), i = p.options.findIndex(o => !o.colour), v = p.options[i]?.values.find(v => v.name === variantOf(ask).picks[i]);
+    const n = Math.max(0, ...((v?.note || v?.name || '').match(/^\d[\d ×x]*(?=cm)/)?.[0].match(/\d+/g) || []).map(Number));
+    return !n ? 'Not sure yet' : n <= 10 ? 'Up to 10 cm' : n <= 20 ? '10 to 20 cm' : n <= 40 ? '20 to 40 cm' : 'Bigger than 40 cm';
+  }
+  // The permission box is about artwork people send, so it is not needed when they only ask about our piece.
+  const needOk = () => { const need = !ask || $('#c-files').files.length > 0; $('#okRow').hidden = !need; $('#c-ok').required = need; };
+  function drawAsk() {
+    const p = ask && byKey(ask.id), box = $('#askCard'); box.hidden = !ask; needOk();
+    box.innerHTML = ask ? `<a class="shot${tone(p)}" ${tile(p)} href="${esc(link('product', p.id))}" aria-label="${esc(t('Back to {name}', { name: p.name }))}">${pic(variantOf(ask).img || p.img)}</a><div><h2>${esc(t('Asking about the {name}', { name: p.name }))}</h2><p>${esc(askNotes())}</p><button type="button" class="x">${t('Ask about something else instead')}</button></div>` : '';
+  }
+  async function openAsk() {
+    const next = store('sessionStorage', ASK), mine = visit, p = typeof next?.id === 'string' && byKey(next.id);
+    ask = null; drawAsk(); if (!p) return;
+    const ok = p.variants || await shop.details(p).catch(e => { console.error(e); });
+    if (mine !== visit || !ok || !variantOf(next)) return;
+    ask = next;
+    const idea = $('#c-idea'), form = $('#customForm');
+    if (ask.fresh || ask.lang !== lang) {
+      const ours = !idea.value.trim() || idea.value.trim() === ask.idea?.trim(), picks = variantOf(ask).picks;
+      $('#c-kind').value = t(KIND.find(([c]) => t(c) === p.cat)?.[1] || 'Something else'); $('#c-size').value = t(askSize()); if (ask.fresh) $('#c-qty').value = ask.qty;
+      for (const c of $$('#c-colors input')) c.checked = picks.includes(c.dataset.color);
+      const text = t('I am interested in the {piece}.', { piece: askText() }) + ' ';
+      if (ours) idea.value = text;
+      const { fresh, ...rest } = ask; ask = { ...rest, lang, idea: text }; store('sessionStorage', ASK, ask);
+      form.dispatchEvent(new Event('input')); drawAsk();
+      if (fresh) { $('#customDone').hidden = true; form.hidden = false; $('#askCard').scrollIntoView(); idea.focus({ preventScroll: true }); idea.setSelectionRange(idea.value.length, idea.value.length); }
+    } else drawAsk();
+  }
+  on('#askCard', 'click', e => {
+    if (!e.target.closest('button')) return;
+    const idea = $('#c-idea'); if (idea.value.trim() === ask.idea.trim()) idea.value = '';
+    ask = null; store('sessionStorage', ASK, null); drawAsk(); $('#customForm').dispatchEvent(new Event('input')); $('#c-kind').focus();
   });
 
   let toastTimer;
@@ -209,6 +256,7 @@
     document.title = parts.meta(view, { product, cat: view === 'shop' ? cat : '' }).title;
     for (const a of $$('header nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === link(product ? 'shop' : view));
     if (!first) { scrollTo(0, 0); $('#main').focus({ preventScroll: true }); } first = false;
+    if (view === 'custom') openAsk(); // after the scroll to the top, because it may move to the form
   }
   $('#skip').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 

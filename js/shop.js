@@ -18,7 +18,7 @@ window.openShop = async lang => {
         { name: t('Size'), values: p.sizes.map(s => ({ name: t(s[0]), note: size(s[1]) })) }
       ];
       const variants = p.colors.flatMap(c => p.sizes.map((s, i) => ({ id: `${p.id}/${c}/${i}`, picks: [t(TAZ.colors[c].name), t(s[0])], price: Math.round(p.price * s[2]), available: true })));
-      return { ...p, key: p.id, name: t(p.name), cat: t(p.cat), blurb: t(p.blurb), detail: t(p.detail), options, variants, img: `img/${p.id}.webp`, from: p.sizes.length > 1, available: true, model: true };
+      return { ...p, key: p.id, name: t(p.name), cat: t(p.cat), blurb: t(p.blurb), detail: t(p.detail), options, variants, dots: p.colors.map(c => TAZ.colors[c].hex), img: `img/${p.id}.webp`, from: p.sizes.length > 1, available: true, model: true };
     });
     return { live: false, currency: TAZ.currency, products, categories: TAZ.categories.map(c => t(c)), details: async p => p };
   }
@@ -52,6 +52,7 @@ window.openShop = async lang => {
       products(first: 50, after: $after) {
         pageInfo { hasNextPage endCursor }
         nodes { id handle title productType description availableForSale featuredImage { ${IMAGE} }
+          options { name optionValues { name swatch { color } } }
           priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount } } }
       }
       ${after ? '' : 'collection(handle: "featured") { products(first: 12) { nodes { handle } } }'}
@@ -64,8 +65,9 @@ window.openShop = async lang => {
   const products = found.map(n => {
     const { minVariantPrice: min, maxVariantPrice: max } = n.priceRange;
     currency = min.currencyCode;
+    const shades = n.options.filter(o => isColour(o.name)).flatMap(o => o.optionValues.map(hexOf));
     return { id: n.handle, key: n.id, name: n.title, cat: n.productType || t('Other pieces'), blurb: n.description, price: +min.amount, from: +min.amount !== +max.amount,
-      available: n.availableForSale, img: https(n.featuredImage?.url), bg: TILE, featured: picks.includes(n.handle) };
+      available: n.availableForSale, img: https(n.featuredImage?.url), bg: TILE, dots: shades.every(Boolean) ? shades : [], featured: picks.includes(n.handle) };
   });
   if (!products.some(p => p.featured)) products.slice(0, 6).forEach(p => { p.featured = true; });
 
