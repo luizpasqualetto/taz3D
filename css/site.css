@@ -59,7 +59,7 @@ header nav a[aria-current] { color: var(--orange); text-decoration: underline; t
 .btn:disabled { background: var(--layers), var(--raise); color: var(--soft); cursor: default; } .blurb { white-space: pre-line; }
 
 .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
-.chips button { min-height: 44px; padding: 0 16px; border: 2px solid var(--line); background: none; font-weight: 600; } .chips button:hover { border-color: var(--bone); } .chips [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.chips a { display: flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 16px; border: 2px solid var(--line); background: none; font-weight: 600; } .chips a:hover { color: inherit; border-color: var(--bone); } .chips [aria-current] { background: var(--orange); border-color: var(--orange); color: var(--ink) !important; }
 input:not([type=checkbox]), select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid #85739a; border-radius: 0; background-color: var(--ink); } input:focus, select:focus, textarea:focus { border-color: var(--orange); } ::placeholder { color: #a898b4; opacity: 1; }
 ::file-selector-button { border: 0; padding: 5px 12px; margin-right: 12px; background: var(--raise); color: var(--bone); font: inherit; }
 input:not([type=checkbox]):not([type=radio]):not([type=file]), select { height: 50px; }
