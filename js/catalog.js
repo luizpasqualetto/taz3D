@@ -3,6 +3,12 @@
    prices come from Shopify and are edited there. */
 window.TAZ = {
   shopify: '', // for example 'your-store.myshopify.com'. The address only, never a key or password.
+  site: {
+    name: 'Taz3D',
+    url: '',    // the shop's own address, for example 'https://www.example.com'. Google stays blocked until this and `shopify` are set.
+    area: '',   // where the client sells, for example 'Lisbon'. Added to the titles Google shows.
+    lang: 'en'  // language of the page text, and how prices are written
+  },
   currency: 'USD',
   shipping: 8,
   colors: {
@@ -15,7 +21,7 @@ window.TAZ = {
     sky:    { name: 'Sky',        hex: '#4f9fe0' },
     moss:   { name: 'Moss',       hex: '#5f7a34' }
   },
-  categories: ['Vases and planters', 'Lamps', 'Sculpture', 'Wall art', 'Desk'],
+  categories: ['Vases and planters', 'Lamps', 'Sculpture', 'Wall art', 'Desk pieces'],
   products: [
     { id: 'twister-vase', name: 'Twister vase', cat: 'Vases and planters', price: 48, bg: '#3b2e47', colors: ['orange', 'bone', 'maroon', 'sky'], featured: true,
       blurb: 'A funnel of eight ridges that spins a full half turn from foot to rim.',
@@ -57,7 +63,7 @@ window.TAZ = {
       blurb: 'A twisted tower of light for a corner or a bedside.',
       detail: 'Six soft lobes turn slowly up the column. Shown lit. Bulb, plug and cord are still to be decided.',
       sizes: [['Table', '35 cm tall', 1], ['Floor', '80 cm tall', 2.6]], material: 'PETG' },
-    { id: 'hex-organiser', name: 'Hex organiser', cat: 'Desk', price: 26, bg: '#ff4b2e', colors: ['ink', 'bone', 'steel', 'sun'],
+    { id: 'hex-organiser', name: 'Hex organiser', cat: 'Desk pieces', price: 26, bg: '#ff4b2e', colors: ['ink', 'bone', 'steel', 'sun'],
       blurb: 'Seven honeycomb wells at seven heights for pens, brushes and bits.',
       detail: 'Wide base, so it stays put when it is full. The low wells suit clips and erasers.',
       sizes: [['One size', '15 cm across', 1]], material: 'PLA' },
