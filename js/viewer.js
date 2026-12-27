@@ -7,14 +7,15 @@ const FLAT = ['whirlpool-disc', 'contour-panel'];
 
 export function view(canvas, id, color) {
   const stage = makeStage(canvas), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let yaw = START[id] || 0.3, spin = still ? 0 : 1, held = null, frame = 0, alive = true, last = 0;
+  const VIEWS = { whole: { fit: 1.16, pitch: PITCH[id] }, close: { fit: 0.56, pitch: PITCH[id] }, above: { fit: 1.3, pitch: 1.05 } };
+  let look = VIEWS.whole, yaw = START[id] || 0.3, spin = still ? 0 : 1, held = null, frame = 0, alive = true, last = 0;
   const draw = now => {
     frame = 0; if (!alive || !canvas.clientWidth) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (spin && held === null) yaw += dt * 0.35 * spin;
     // Wall pieces have a plain back, so they sway instead of turning right round.
     stage.holder.rotation.y = FLAT.includes(id) && spin ? Math.sin(yaw) * 0.6 : yaw;
-    stage.draw(canvas.clientWidth, canvas.clientHeight, { ratio: Math.min(devicePixelRatio, 2), fit: 1.16, pitch: PITCH[id] });
+    stage.draw(canvas.clientWidth, canvas.clientHeight, { ratio: Math.min(devicePixelRatio, 2), ...look });
     if (spin && held === null) ask();
   };
   const ask = () => { frame ||= requestAnimationFrame(draw); };
@@ -26,6 +27,7 @@ export function view(canvas, id, color) {
   const size = new ResizeObserver(ask); size.observe(canvas);
   stage.show(builders[id](color)); draw(performance.now()); ask();
   return {
+    look(name) { look = VIEWS[name] || VIEWS.whole; ask(); },
     color(hex) { stage.show(builders[id](hex)); ask(); },
     stop() { alive = false; size.disconnect(); cancelAnimationFrame(frame); stage.gl.dispose(); stage.gl.forceContextLoss(); }
   };

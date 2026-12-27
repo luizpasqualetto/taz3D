@@ -5,7 +5,7 @@
 <title>3D printed art and custom pieces | Taz3D</title>
 <!-- Taken out by tools/build.js when it makes the real site. -->
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request. Dark violet-black with red-orange and bone, square edges, printed-layer details and angular lettering.">
+<meta name="claude:search" content="A sample online shop for 3D printed art. Browse vases, lamps, sculpture and wall art from a side menu, turn each piece around in 3D, pick a filament colour and size, fill a cart, walk through a demo checkout, or fill in a custom art request, which can start from any piece in the shop. Dark violet-black with red-orange and bone, square edges, printed-layer details and angular lettering.">
 <meta name="description" content="3D printed vases, lamps, sculpture and wall art, plus custom pieces made from your idea.">
 <!-- Only our own scripts may run, and data may only go to Shopify. The sha256 is the importmap below. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ij7DEjy6sCVM1MXDVaHDnKEzW0x/exxa/fp0cAvkUro='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.shopify.com; connect-src 'self' https://*.myshopify.com; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -64,13 +64,18 @@
 
 <section class="view band" data-view="shop" hidden>
   <h1>All pieces</h1>
+  <div class="shelf">
   <div class="tools">
+    <h2>Categories</h2>
     <div class="chips" id="cats" role="group" aria-label="Filter by kind"></div>
     <label class="find" for="search"><span class="sr">Search pieces</span><input id="search" type="search" placeholder="Search pieces"></label>
-    <label for="sort"><span class="sr">Sort by</span><select id="sort"><option value="">Our picks first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select></label>
+    <label for="sort"><span class="sr side-label">Sort by</span><select id="sort"><option value="">Our picks first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select></label>
   </div>
-  <p id="found" role="status"></p>
-  <div class="grid" id="list"></div>
+  <div class="results">
+    <p id="found" role="status"></p>
+    <div class="grid" id="list"></div>
+  </div>
+  </div>
 </section>
 
 <section class="view" data-view="product" hidden><div id="product"></div></section>
@@ -88,9 +93,10 @@
       <li><h3>Print</h3><p>We print it, clean it up by hand and ship it to you.</p></li>
     </ol>
     <form id="customForm" data-draft="custom" novalidate>
+      <div id="askCard" class="ask" hidden></div>
       <fieldset><legend>The piece</legend>
         <div class="two">
-          <label for="c-kind">What kind of piece?<select id="c-kind" name="Kind"><option>Figure or character of my own</option><option>Pet or animal</option><option>Vase or planter</option><option>Lamp</option><option>Wall art or sign</option><option>Prop or gift</option><option>Something else</option></select></label>
+          <label for="c-kind">What kind of piece?<select id="c-kind" name="Kind"><option>Figure or character of my own</option><option>Pet or animal</option><option>Vase or planter</option><option>Lamp</option><option>A sculpture</option><option>Desk piece</option><option>Wall art or sign</option><option>Prop or gift</option><option>Something else</option></select></label>
           <label for="c-size">Rough size of the longest side<select id="c-size" name="Size"><option>Not sure yet</option><option>Up to 10 cm</option><option>10 to 20 cm</option><option>20 to 40 cm</option><option>Bigger than 40 cm</option></select></label>
         </div>
         <label for="c-idea">Your idea<textarea id="c-idea" name="Idea" rows="5" required placeholder="A sitting greyhound, about as tall as a mug, with one ear up"></textarea></label>
@@ -108,7 +114,7 @@
           <label for="c-name">Your name<input id="c-name" name="Name" autocomplete="name" required></label>
           <label for="c-email">Email<input id="c-email" name="Email" type="email" autocomplete="email" required></label>
         </div>
-        <label class="check" for="c-ok"><input id="c-ok" type="checkbox" required><span>The artwork I am sending is mine, or I have permission to use it.</span></label>
+        <label class="check" id="okRow" for="c-ok"><input id="c-ok" type="checkbox" required><span>The artwork I am sending is mine, or I have permission to use it.</span></label>
       </fieldset>
       <p class="err" role="alert"></p>
       <button class="btn">Review my request</button>
