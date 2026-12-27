@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/lang.js"></script>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -31,6 +32,7 @@
   <nav aria-label="Main">
     <a href="#shop">Shop</a><a href="#custom">Custom art</a><a href="#about">About</a><a href="#help">Help</a>
   </nav>
+  <div class="langs" role="group" aria-label="Language"><a href="?lang=pt" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a><a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a></div>
   <a class="cart" href="#cart">Cart <b id="count">0</b></a>
 </header>
 
@@ -99,7 +101,7 @@
       <fieldset><legend>The practical bits</legend>
         <div class="two">
           <label for="c-qty">How many?<input id="c-qty" name="Quantity" type="number" min="1" value="1" inputmode="numeric"></label>
-          <label for="c-budget">Budget<select id="c-budget" name="Budget"><option>Not sure yet</option><option>Under $50</option><option>$50 to $150</option><option>$150 to $400</option><option>Over $400</option></select></label>
+          <label for="c-budget">Budget<select id="c-budget" name="Budget"><option>Not sure yet</option><option>Under R$250</option><option>R$250 to R$750</option><option>R$750 to R$2,000</option><option>Over R$2,000</option></select></label>
           <label for="c-date">Needed by (optional)<input id="c-date" name="Needed by" type="date"></label>
         </div>
         <div class="two">
@@ -136,7 +138,7 @@
   <h1>Help</h1><p class="lead">These answers are placeholders until the real shipping times and policies are agreed.</p>
   <div class="faq">
     <details open><summary>How long will my order take?</summary><p>Pieces are printed after you order. This sample store assumes about a week to print, plus delivery.</p></details>
-    <details><summary>What does shipping cost?</summary><p>The sample store charges a flat $8 per order.</p></details>
+    <details><summary>What does shipping cost?</summary><p>The sample store charges a flat R$25 per order.</p></details>
     <details><summary>Will it look exactly like the picture?</summary><p>The shape will. Colours vary a little between rolls of filament, and fine layer lines are part of the look. The pictures here are computer renders of the models, to be replaced by photos.</p></details>
     <details><summary>How do I clean a print?</summary><p>Dust it with a soft brush or wipe it with a damp cloth and mild soap. Keep it out of the dishwasher, because the heat will warp it.</p></details>
     <details><summary>Can a vase hold water?</summary><p>Treat them as vases for dried stems. For fresh flowers, put a glass tube or jar inside.</p></details>
@@ -181,6 +183,7 @@
 </footer>
 <div id="toast" role="status" hidden></div>
 
+<script src="js/text.js"></script>
 <script src="js/catalog.js"></script>
 <script src="js/shop.js"></script>
 <script src="js/parts.js"></script>

@@ -28,6 +28,7 @@ header { position: sticky; top: 0; z-index: 5; display: flex; align-items: cente
 header nav { display: flex; gap: 4px; margin-left: auto; }
 header nav a, .cart { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 600; white-space: nowrap; }
 header nav a[aria-current] { color: var(--orange); text-decoration: underline; text-decoration-thickness: 3px; }
+.langs { display: flex; } .langs a { display: flex; align-items: center; min-height: 44px; padding: 0 9px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--soft); } .langs a:hover, .langs a[aria-current] { color: var(--orange); } .langs a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 .cart { gap: 8px; border: 2px solid var(--orange); padding: 0 7px 0 16px; } .cart:hover { background: var(--orange); color: var(--ink); }
 .cart b { background: var(--orange); color: var(--ink); min-width: 28px; height: 28px; line-height: 28px; text-align: center; font-size: 14px; padding: 0 6px; }
 
@@ -101,7 +102,7 @@ footer { margin-top: auto; background: repeating-linear-gradient(var(--bg) 0 3px
 
 @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kinds { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kinds a { grid-column: span 2; } .kinds a:nth-child(n+4) { grid-column: span 3; } .kinds a:nth-child(n+4) img { width: 100%; max-width: 220px; align-self: center; } .night.split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
-  header { flex-wrap: wrap; padding-block: 8px 0; } .cart { margin-left: auto; } header nav { order: 3; width: 100%; margin: 0; justify-content: space-between; } header nav a { padding: 0 4px; }
+  header { flex-wrap: wrap; padding-block: 8px 0; } .langs { margin-left: auto; } .langs a { padding: 0 7px; } .cart { font-size: 15px; padding: 0 5px 0 10px; } .logo img { width: 122px; height: 40px; } header { column-gap: 8px; } header nav { order: 3; width: 100%; margin: 0; justify-content: space-between; } header nav a { padding: 0 4px; }
   html { scroll-padding-top: 120px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding: 26px 16px 0; } .hero img { width: calc(100% + 32px); max-width: none; margin: -6px -16px 0; }
   .item, .pay, .flow { grid-template-columns: minmax(0, 1fr); } .flow li { border-top: 0; border-left: 6px solid var(--orange); padding: 0 0 22px 24px; } .flow li::before { top: 0; left: -14px; } .flow { margin-left: 11px; }
